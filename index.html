@@ -117,7 +117,7 @@ const landscape='<svg class="board-land" viewBox="0 0 400 112" preserveAspectRat
 function stop(){clearInterval(timer);clearInterval(spawner);clearTimeout(countdown);timer=spawner=countdown=null;for(const [el,id]of targets){clearTimeout(id);el.remove()}targets.clear();$('board').replaceChildren();$('meter').parentElement.classList.remove('urgent')}
 function setStreak(n){streak=n;bestStreak=Math.max(bestStreak,n);$('combo').textContent=n}
 function effects(x,y,n,bonus,milestone){const board=$('board');let f=document.createElement('span');f.className='float'+(bonus?' bonus-float':'');f.textContent='+'+n;f.style.left=x+'px';f.style.top=y-15+'px';board.append(f);setTimeout(()=>f.remove(),760);if(!reduced){for(let i=0;i<12;i++){let p=document.createElement('i'),angle=i*Math.PI/6,dist=24+Math.random()*42;p.className='spark';p.style.left=x+'px';p.style.top=y+'px';p.style.setProperty('--dx',Math.cos(angle)*dist+'px');p.style.setProperty('--dy',Math.sin(angle)*dist+'px');p.style.setProperty('--c',['#fff','#f44960','#9be6b7','#ffe19a'][i%4]);board.append(p);setTimeout(()=>p.remove(),700)}}if(milestone){let b=document.createElement('div');b.className='combo-banner';b.textContent=streak+' STREAK! +5';board.append(b);setTimeout(()=>b.remove(),950);let st=$('comboStat');st.classList.remove('active');void st.offsetWidth;st.classList.add('active')}}
-const mysteryChance=.05, mysteryPoints=25;
+const mysteryChance=0.5, mysteryPoints=25;
 let mysteryAt=Infinity;
 const mysteryArt=`<svg viewBox="0 0 54 54" aria-hidden="true">
   <path d="M27 17C4 18 13 -3 27 17C41 -3 50 18 27 17Z" fill="none" stroke="#ffe886" stroke-width="4"/>
