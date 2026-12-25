@@ -36,8 +36,11 @@ export default async function handler(req,res) {
       return res.json(true)
     }
     const rows=await sql`SELECT nickname,score,best_streak,deer_caught FROM (
-      SELECT DISTINCT ON (player_id,lower(btrim(nickname))) * FROM christmas_arcade_runs
-      ORDER BY player_id,lower(btrim(nickname)),score DESC,posted,attempt_id
+      SELECT DISTINCT ON (name_key) * FROM (
+        SELECT *, lower(btrim(regexp_replace(nickname,'[[:space:]]+',' ','g'))) AS name_key
+        FROM christmas_arcade_runs
+      ) named
+      ORDER BY name_key,score DESC,posted,attempt_id
     ) r ORDER BY score DESC,posted,attempt_id LIMIT 100`
     return res.json(rows)
   } catch {
