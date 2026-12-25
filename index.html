@@ -48,6 +48,39 @@ html[data-theme=festive] .board{background:radial-gradient(ellipse at 50% 0%,#34
 @media(max-height:500px) and (orientation:landscape){.scene{max-height:190px}}
 
 .leader-card{margin-top:20px;padding:14px;border-radius:18px;background:var(--soft);text-align:left}.leader-card label{display:block;font-size:13px;font-weight:700}.leader-card input{width:100%;border:1px solid #a4b8ae;border-radius:12px;background:var(--paper);color:var(--ink);padding:11px;margin:6px 0}.leader-card small{display:block}.leader-card .primary{margin-top:10px}.leader-card p{font-size:13px;margin-top:8px}.rank-list{list-style:none;padding:0;margin:16px 0}.rank-list li{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:10px;padding:13px 9px;border-bottom:1px solid var(--soft);text-align:left}.rank-list li:nth-child(1){background:#fff3d4;border-radius:14px;color:#174b36}.rank-list .rank{font-size:22px;text-align:center}.rank-list .player{overflow-wrap:anywhere;font-weight:750}.rank-list small{display:block;font-weight:400}.rank-list strong{font-size:23px;font-variant-numeric:tabular-nums;color:var(--accent)}.leader-hero{font-size:54px}.primary:disabled{opacity:.6;cursor:default}.best-chip{display:inline-block;font-size:13px;font-weight:800;background:var(--soft);padding:7px 14px;border-radius:99px;margin-top:12px}.leader-status{min-height:1.5em}
+
+/* Keep the whole play area inside the visible viewport during a round. */
+html.playing,html.playing body{
+  height:100%;min-height:0;overflow:hidden;overscroll-behavior:none
+}
+.playing main{
+  height:100vh;height:100dvh;display:flex;flex-direction:column;
+  padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right))
+          max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))
+}
+.playing footer{display:none}
+.playing header{margin-bottom:8px}
+.playing #game{
+  flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto auto minmax(0,1fr) auto auto;
+  padding:18px 14px 6px;user-select:none;-webkit-user-select:none
+}
+.playing #board{height:100%;min-height:0;touch-action:none;-webkit-touch-callout:none}
+.playing .hint{margin:6px 0 0}
+.playing #quit{justify-self:start}
+@media(max-height:650px){
+  .playing #game{padding:12px 8px 2px}
+  .playing .stat{padding:2px 8px}
+  .playing .stat strong{font-size:21px}
+  .playing .stats,.playing .meter,.playing header{margin-bottom:4px}
+}
+@media(max-height:450px){
+  .playing #game{grid-template-columns:1fr auto;grid-template-rows:auto auto minmax(0,1fr) auto}
+  .playing .stats,.playing .meter,.playing #board{grid-column:1/-1}
+  .playing .stat{display:flex;align-items:center;justify-content:space-between}
+  .playing .hint{align-self:center;margin:0}
+  .playing #quit{padding-inline:8px}
+}
 </style></head><body><div class="snowfall" id="snowfall" aria-hidden="true"></div><main><header><span>❄ &nbsp; CHRISTMAS JOY CLUB</span><div class="top-actions"><button id="sound" aria-label="Turn sound on" aria-pressed="false">♪</button><button id="nav">Make a game ↗</button></div></header>
 <section id="welcome" class="hero"><svg class="scene" viewBox="0 0 480 240" role="img" aria-label="A snowy Christmas village with Santa flying overhead" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sky" x2="0%" y2="100%"><stop stop-color="#082e28"/><stop offset="1" stop-color="#236b51"/></linearGradient><linearGradient id="tree" x2="0%" y2="100%"><stop stop-color="#58b084"/><stop offset="1" stop-color="#0e4f39"/></linearGradient><radialGradient id="moonGlow"><stop stop-color="#f9edbd" stop-opacity=".32"/><stop offset="1" stop-color="#f9edbd" stop-opacity="0"/></radialGradient></defs><rect width="480" height="240" fill="url(#sky)"/><g class="aurora" fill="none" stroke-linecap="round"><path d="M-50 74Q70 -12 194 38T510 12" stroke="#6fe8ad" stroke-width="19" opacity=".15"/><path d="M-50 82Q90 4 210 49T520 19" stroke="#b4f0cd" stroke-width="5" opacity=".32"/><path d="M-50 64Q60 -21 192 30T510 2" stroke="#9ee5ca" stroke-width="8" opacity=".18"/></g><g class="shooting-star" opacity="0"><path d="M-40 14L0 0" stroke="#fff6d9" stroke-width="1.5" stroke-linecap="round"/><circle r="2.8" fill="#fff"/></g><circle cx="380" cy="59" r="63" fill="url(#moonGlow)"/><circle cx="380" cy="59" r="28" fill="#fff3d1"/><circle cx="390" cy="50" r="28" fill="#123e31"/>
 <g fill="#f9f4df"><path class="twinkle" d="M40 30l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/><path class="twinkle" d="M199 23l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path class="twinkle" d="M308 78l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path class="twinkle" d="M450 28l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><circle cx="85" cy="62" r="2"/><circle cx="265" cy="32" r="2"/><circle cx="432" cy="104" r="2"/></g>
@@ -63,7 +96,7 @@ html[data-theme=festive] .board{background:radial-gradient(ellipse at 50% 0%,#34
 'use strict';const $=id=>document.getElementById(id),sets={love:['💗','🌷','💌','🌸'],cats:['🐱','🐾','😻','🐟'],coffee:['☕','🍪','🥐','🍩'],space:['🌙','🪐','☄️','✨'],christmas:['🎁','🎄','🦌','❄️','⛄','🍬','🎅','🧦'],books:['📚','🕯️','🫖','📖'],food:['🍓','🧁','🍒','🍫']},palettes={peach:['#fff4e8','#442e46','#ad4569','#fbe0df','#fffdf9'],night:['#ecebff','#373054','#6752a7','#ded8fa','#fffaff'],mint:['#eff8e9','#254c40','#33765e','#d5eddd','#fcfff9'],festive:['#f4fbf6','#174b36','#b52235','#dceee3','#ffffff'],ocean:['#e8f6fa','#264459','#286d92','#cceaf5','#fbfeff']},defaults={to:'friend',from:'Someone who cares',items:'christmas',custom:'',theme:'festive',message:'May your Christmas be filled with warmth, laughter and all the little things that make you happy. Merry Christmas! 🎄'};let cfg={...defaults},selectedTheme='festive',screen='welcome',timer=null,spawner=null,score=0,deadline=0,targets=new Map(),lastSpawn=0;
 function safe(v,n,d=''){return typeof v==='string'?v.trim().slice(0,n)||d:d}function normalize(c){c=c&&typeof c==='object'?c:{};return {to:safe(c.to,50,'friend'),from:safe(c.from,50,'Someone who cares'),items:Object.hasOwn(sets,c.items)||c.items==='custom'?c.items:'christmas',custom:safe(c.custom,100),theme:Object.hasOwn(palettes,c.theme)?c.theme:'festive',message:safe(c.message,500,defaults.message)}}
 function decode(){try{let h=location.hash.slice(1);if(h.startsWith('g=')){let p=JSON.parse(decodeURIComponent(h.slice(2)));return normalize(p)}}catch(e){}return {...defaults}}function icons(c){return c.items==='custom'?(c.custom.split(/\s+/).filter(Boolean).slice(0,8).map(x=>x.slice(0,18)).filter(x=>x.length)||[]):sets[c.items]}function goodies(){let a=icons(cfg);return a.length?a:sets.christmas}function theme(t){document.documentElement.dataset.theme=t;let vals=palettes[t]||palettes.festive;['--bg','--ink','--accent','--soft','--paper'].forEach((k,i)=>document.documentElement.style.setProperty(k,vals[i]));document.documentElement.style.setProperty('--shadow',vals[2]+'33');document.querySelector('meta[name=theme-color]').content=vals[0];document.querySelectorAll('.swatch').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.theme===t)))}
-function show(id){if(id!=='game')stop();for(const s of ['welcome','game','finish','editor','leaderboard'])$(s).hidden=s!==id;screen=id;$('nav').textContent=id==='editor'?'Back to game ←':'Make a game ↗';window.scrollTo(0,0)}function render(){theme(cfg.theme);$('greeting').textContent='Merry Christmas, '+cfg.to+'!';$('heroArt').textContent=cfg.items==='christmas'?'🎄':goodies()[0];$('heroArt').style.display=cfg.items==='christmas'?'none':'block';$('hint').textContent=cfg.items==='christmas'?'Tap gifts • ⭐ +3 • Flying Rudolph +8 • Every 5th catch +5!':'Tap goodies • ⭐ 3 points • every 5th catch +5!';$('finalMessage').textContent=cfg.message;$('signature').textContent='— '+cfg.from;show('welcome')}
+function show(id){document.documentElement.classList.toggle('playing',id==='game');if(id!=='game')stop();for(const s of ['welcome','game','finish','editor','leaderboard'])$(s).hidden=s!==id;screen=id;$('nav').textContent=id==='editor'?'Back to game ←':'Make a game ↗';window.scrollTo(0,0)}function render(){theme(cfg.theme);$('greeting').textContent='Merry Christmas, '+cfg.to+'!';$('heroArt').textContent=cfg.items==='christmas'?'🎄':goodies()[0];$('heroArt').style.display=cfg.items==='christmas'?'none':'block';$('hint').textContent=cfg.items==='christmas'?'Tap gifts • ⭐ +3 • Flying Rudolph +8 • Every 5th catch +5!':'Tap goodies • ⭐ 3 points • every 5th catch +5!';$('finalMessage').textContent=cfg.message;$('signature').textContent='— '+cfg.from;show('welcome')}
 function edit(){selectedTheme=cfg.theme;for(const key of ['to','from','items','custom','message'])$(key).value=cfg[key];if(cfg.to==='friend')$('to').value='';if(cfg.from===defaults.from)$('from').value='';$('customLabel').hidden=$('items').value!=='custom';$('share').hidden=true;theme(selectedTheme);show('editor')}
 function collect(){return normalize({to:$('to').value,from:$('from').value,items:$('items').value,custom:$('custom').value,message:$('message').value,theme:selectedTheme})}function makeURL(c){let u=new URL(location.href);u.hash='g='+encodeURIComponent(JSON.stringify(c));return u.href}
 let streak=0,countdown=null,soundOn=false,audio=null;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
