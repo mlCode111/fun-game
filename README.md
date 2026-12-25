@@ -1,6 +1,6 @@
 # Christmas Arcade
 
-Open index.html locally for offline play. For public scores, apply the SQL in supabase/migrations to a Supabase project. Import this repository into Vercel with the Other preset and set SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY before deploying. Only use a browser-safe sb_publishable_ key. The build embeds both values in the page.
+Open index.html locally for offline play. Import mlCode111/fun-game into Vercel with the Other preset. Connect Neon Free in Storage to Production and redeploy. The server reads DATABASE_URL and creates christmas_arcade_runs on first use. Never expose that URL in browser code.
 
 The leaderboard shows the best run per browser profile. Nicknames are public and do not authenticate players. Runs are client-reported and can be forged. Add server-side validation and rate limits before awarding prizes.
 
